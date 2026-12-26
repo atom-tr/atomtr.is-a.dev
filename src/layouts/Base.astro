@@ -6,10 +6,11 @@ import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string }
+interface Props { title?: string; description?: string; image?: string }
 const {
   title = 'atomtr — Thai Tran, DevOps / Platform Engineer',
   description = 'Thai Tran (atomtr) — DevOps / Platform Engineer: AWS, Kubernetes, Terraform, GitOps, observability. Automating everything; built to take a hit and keep going.',
+  image,
 } = Astro.props;
 ---
 <!doctype html>
@@ -25,6 +26,8 @@ const {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="canonical" href={Astro.url} />
   </head>
   <body>
