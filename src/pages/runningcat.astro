@@ -4,6 +4,7 @@ import wordmark from '../assets/atomtr-wordmark.svg?raw';
 import '../styles/runningcat.css';
 
 const repo = 'https://github.com/atom-tr/runningcat-cursor-pet';
+const original = 'https://www.catcursor.space/';
 const modes = ['follow', 'roam', 'avoid', 'sleep'];
 const coats = [
   ['kitsune', '#e0443e'], ['mochi', '#f9c5d1'], ['calico', '#e08a45'], ['ragdoll', '#9a8074'],
@@ -13,7 +14,7 @@ const coats = [
 ---
 <Base
   title="RunningCat Cursor Pet — cats for your Windows desktop"
-  description="Desktop cats for Windows that chase your cursor, nap and play with yarn. Native Rust, one small exe, free and open source. Try them in the browser."
+  description="Desktop cats for Windows that chase your cursor, nap and play with yarn. Native Rust, one small exe. A personal customization of Cat Cursor. Try them in the browser."
   image="/runningcat/og.png"
 >
   <div class="cats" id="cats" aria-hidden="true"></div>
@@ -37,7 +38,7 @@ const coats = [
           <a class="btn" href={`${repo}/releases/latest`}>[ download for Windows ]</a>
           <a class="btn alt" href={repo}>[ source on GitHub ]</a>
         </p>
-        <p class="hint">Windows 10 and 11 · free · MIT license</p>
+        <p class="hint">Windows 10 and 11 · a personal customization of <a href={original}>Cat Cursor</a>, no license granted</p>
       </div>
       <div class="rc-bar"><img src="/runningcat/cats.webp" width="1800" height="385" alt="Six of the cats side by side: grey shorthair, orange tabby, two-tailed fox cat, a sleeping calico, a tuxedo and a sleeping galaxy cat" /></div>
     </section>
@@ -86,6 +87,7 @@ const coats = [
 
     <section id="questions" class="rc-questions">
       <h2>Before you run it</h2>
+      <details open><summary>Who made these cats?</summary><p>The cats, their animations and sounds come from <a href={original}>Cat Cursor</a>, © 2026 Bitan, all rights reserved. This is my customization of it for personal use. It is not affiliated with Cat Cursor, and no license is granted to copy, sell or share it. To get the cats, buy the original.</p></details>
       <details open><summary>Windows warns about an unknown publisher</summary><p>The exe is not code-signed, so SmartScreen may ask first. The source is public if you would rather build it yourself.</p></details>
       <details><summary>Does it read what I type?</summary><p>It notices that a key was pressed, for its hotkeys and to keep cats off the line you type. It stores no keys and has no network code.</p></details>
       <details><summary>Is there a Mac or Linux version?</summary><p>Not now. The engine is portable, as this page shows, but the windows, tray and hooks are written for Windows.</p></details>
@@ -95,7 +97,7 @@ const coats = [
 
   <footer class="foot rc-foot">
     <p>
-      © 2026 <a href="/">atomtr</a> · a Rust rewrite of <a href="https://github.com/thanhphu3495-hub/cat-Desktop-pet">cat-Desktop-pet</a> by thanhphu3495-hub ·
+      © 2026 <a href="/">atomtr</a> · a personal customization of <a href={original}>Cat Cursor</a>, © 2026 Bitan, not affiliated ·
       tray cat from <a href="https://github.com/runcat-dev/RunCat365">RunCat365</a>, not affiliated
     </p>
   </footer>
