@@ -10,3 +10,12 @@ updates:
     schedule:
       interval: "weekly"
     versioning-strategy: increase
+    groups:
+      all-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      all-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
