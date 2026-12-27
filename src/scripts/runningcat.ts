@@ -176,5 +176,5 @@ try {
 } catch (error) {
   console.error(error);
   panel.hidden = true;
-  document.getElementById('state')!.textContent = 'This browser could not start the cat engine. The Windows app does not depend on it.';
+  document.getElementById('state')!.textContent = 'This browser could not start the cat engine. The desktop app does not depend on it.';
 }
