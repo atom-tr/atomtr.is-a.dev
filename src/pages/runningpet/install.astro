@@ -1,20 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import wordmark from '../../assets/atomtr-wordmark.svg?raw';
-import '../../styles/runningcat.css';
+import '../../styles/runningpet.css';
 
-const repo = 'https://github.com/atom-tr/runningcat-cursor-pet';
+const repo = 'https://github.com/atom-tr/runningpet-cursor';
 const original = 'https://www.catcursor.space/';
 ---
 <Base
-  title="Build and install RunningCat Cursor Pet on Ubuntu, macOS and Windows"
-  description="How to build and install RunningCat Cursor Pet: Ubuntu 24.04 with its GNOME extension, macOS 11 or later, and Windows 10 and 11."
-  image="/runningcat/og.png"
+  title="Build and install RunningPet Cursor on Ubuntu, macOS and Windows"
+  description="How to build and install RunningPet Cursor: Ubuntu 24.04 with its GNOME extension, macOS 11 or later, and Windows 10 and 11."
+  image="/runningpet/og.png"
 >
   <header class="nav">
     <a class="brand" href="/" aria-label="atomtr home"><span class="wordmark" set:html={wordmark} /></a>
     <nav class="rc-nav" aria-label="Main">
-      <a href="/runningcat/">runningcat</a>
+      <a href="/runningpet/">runningpet</a>
       <a href="#ubuntu">ubuntu</a>
       <a href="#macos">macos</a>
       <a href="#windows">windows</a>
@@ -43,18 +43,18 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
           <h3>Build and install</h3>
           <p>The script builds for your processor and installs for your user only, without <code>sudo</code>. It also installs and enables the GNOME extension.</p>
           <pre tabindex="0"><code>{`git clone ${repo}.git
-cd runningcat-cursor-pet
+cd runningpet-cursor
 tools/install-linux.sh`}</code></pre>
         </li>
         <li>
           <h3>Log out and in once</h3>
-          <p>GNOME Shell loads new extensions only at login. Then start "RunningCat Cursor Pet" from the list of programs. Starting it again opens the control panel.</p>
+          <p>GNOME Shell loads new extensions only at login. Then start "RunningPet Cursor" from the list of programs. Starting it again opens the control panel.</p>
         </li>
       </ol>
 
       <h3>What the extension is for</h3>
       <p>On Wayland a program cannot see the pointer above other programs. The extension tells the cats where it is, and puts the running cat with its menu in the top bar. If the cats ignore your pointer, check that it is enabled:</p>
-      <pre tabindex="0"><code>gnome-extensions info runningcat-cursor-pet@atom-tr.github.io</code></pre>
+      <pre tabindex="0"><code>gnome-extensions info runningpet-cursor@atom-tr.github.io</code></pre>
 
       <h3>What differs from Windows</h3>
       <ul>
@@ -64,7 +64,7 @@ tools/install-linux.sh`}</code></pre>
       </ul>
 
       <h3>Update or remove</h3>
-      <p>Run these in the <code>runningcat-cursor-pet</code> folder. Your settings stay in <code>~/.local/share/runningcat-cursor-pet</code>.</p>
+      <p>Run these in the <code>runningpet-cursor</code> folder. Your settings stay in <code>~/.local/share/runningpet-cursor</code>.</p>
       <pre tabindex="0"><code>{`git pull && tools/install-linux.sh     # update
 tools/install-linux.sh --uninstall     # remove`}</code></pre>
     </section>
@@ -84,7 +84,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
           <h3>Build and install</h3>
           <p>The script builds the app, puts it in <code>~/Applications</code>, signs it for this Mac only and starts it.</p>
           <pre tabindex="0"><code>{`git clone ${repo}.git
-cd runningcat-cursor-pet
+cd runningpet-cursor
 tools/install-macos.sh`}</code></pre>
         </li>
         <li>
@@ -101,7 +101,7 @@ tools/install-macos.sh`}</code></pre>
       </ul>
 
       <h3>Update or remove</h3>
-      <p>Run these in the <code>runningcat-cursor-pet</code> folder. Your settings stay in <code>~/Library/Application Support/runningcat-cursor-pet</code>.</p>
+      <p>Run these in the <code>runningpet-cursor</code> folder. Your settings stay in <code>~/Library/Application Support/runningpet-cursor</code>.</p>
       <pre tabindex="0"><code>{`git pull && tools/install-macos.sh     # update
 tools/install-macos.sh --uninstall     # remove`}</code></pre>
     </section>
@@ -110,14 +110,14 @@ tools/install-macos.sh --uninstall     # remove`}</code></pre>
       <h2>Windows 10 and 11</h2>
       <h3>Use the ready-made exe</h3>
       <p>Put <a href={`${repo}/releases/latest`}>the exe from the latest release</a> in a folder of its own, because it keeps its settings in <code>data</code> next to it. The exe is not code-signed, so SmartScreen may ask first. To check the file, compare this with the <code>.sha256</code> file of the release:</p>
-      <pre tabindex="0"><code>Get-FileHash runningcat-cursor-pet.exe</code></pre>
+      <pre tabindex="0"><code>Get-FileHash *.exe</code></pre>
 
       <h3>Or build it yourself</h3>
       <p>You need Git, Rust from <a href="https://rustup.rs">rustup.rs</a>, and the "Desktop development with C++" workload of the Visual Studio Build Tools, which the Rust installer offers to set up.</p>
       <pre tabindex="0"><code>{`git clone ${repo}.git
-cd runningcat-cursor-pet
+cd runningpet-cursor
 cargo build --release`}</code></pre>
-      <p>The program is then at <code>target\release\runningcat-cursor-pet.exe</code>.</p>
+      <p>The program is then at <code>target\release\runningpet-cursor.exe</code>.</p>
     </section>
   </main>
 

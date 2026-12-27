@@ -1,0 +1,2 @@
+/runningcat /runningpet/ 301
+/runningcat/* /runningpet/:splat 301

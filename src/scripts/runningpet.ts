@@ -1,4 +1,4 @@
-// Runs the cat engine (WebAssembly, crate cat-web of runningcat-cursor-pet) over the page.
+// Runs the cat engine (WebAssembly, crate cat-web of runningpet-cursor) over the page.
 import wasmUrl from '../assets/cat_web.wasm?url';
 
 interface Engine {

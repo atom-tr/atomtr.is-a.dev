@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import wordmark from '../assets/atomtr-wordmark.svg?raw';
-import '../styles/runningcat.css';
+import '../styles/runningpet.css';
 
-const repo = 'https://github.com/atom-tr/runningcat-cursor-pet';
+const repo = 'https://github.com/atom-tr/runningpet-cursor';
 const original = 'https://www.catcursor.space/';
 const modes = ['follow', 'roam', 'avoid', 'sleep'];
 const coats = [
@@ -18,9 +18,9 @@ const furs = [
 const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'black hoodie'], ['anubis', 'Anubis']];
 ---
 <Base
-  title="RunningCat Cursor Pet — cats and dogs for Windows, Ubuntu and macOS"
+  title="RunningPet Cursor — cats and dogs for Windows, Ubuntu and macOS"
   description="Desktop cats and dogs for Windows, Ubuntu and macOS that chase your cursor, nap and play with yarn. Native Rust, one small exe. A personal customization of Cat Cursor. Try them in the browser."
-  image="/runningcat/og.png"
+  image="/runningpet/og.png"
 >
   <div class="cats" id="cats" aria-hidden="true"></div>
 
@@ -31,7 +31,7 @@ const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'blac
       <a href="#dogs">dogs</a>
       <a href="#features">features</a>
       <a href="#questions">questions</a>
-      <a href="/runningcat/install/">install</a>
+      <a href="/runningpet/install/">install</a>
       <a href={repo}>source</a>
     </nav>
   </header>
@@ -39,16 +39,16 @@ const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'blac
   <main class="rc">
     <section class="rc-hero">
       <div class="rc-words">
-        <h1>runningcat</h1>
+        <h1>runningpet</h1>
         <p class="tagline">Cats that live on your Windows, Ubuntu or Mac desktop. They chase the cursor, nap when you stop, and play with yarn.</p>
         <p class="cta">
           <a class="btn" href={`${repo}/releases/latest`}>[ download for Windows ]</a>
-          <a class="btn alt" href="/runningcat/install/#ubuntu">[ install on Ubuntu ]</a>
-          <a class="btn alt" href="/runningcat/install/#macos">[ build on macOS ]</a>
+          <a class="btn alt" href="/runningpet/install/#ubuntu">[ install on Ubuntu ]</a>
+          <a class="btn alt" href="/runningpet/install/#macos">[ build on macOS ]</a>
         </p>
         <p class="hint">Windows 10 and 11, Ubuntu 24.04 with GNOME, macOS 11 or later from source · a personal customization of <a href={original}>Cat Cursor</a>, no license granted</p>
       </div>
-      <div class="rc-bar"><img src="/runningcat/cats.webp" width="1800" height="385" alt="Six of the cats side by side: grey shorthair, orange tabby, two-tailed fox cat, a sleeping calico, a tuxedo and a sleeping galaxy cat" /></div>
+      <div class="rc-bar"><img src="/runningpet/cats.webp" width="1800" height="385" alt="Six of the cats side by side: grey shorthair, orange tabby, two-tailed fox cat, a sleeping calico, a tuxedo and a sleeping galaxy cat" /></div>
     </section>
 
     <section id="try" class="rc-try">
@@ -75,7 +75,7 @@ const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'blac
     </section>
 
     <section id="dogs" class="rc-dogs">
-      <img id="chow" src="/runningcat/chow/black-red.webp" width="560" height="657" alt="Chow Chow with black fur in a red hoodie" loading="lazy" />
+      <img id="chow" src="/runningpet/chow/black-red.webp" width="560" height="657" alt="Chow Chow with black fur in a red hoodie" loading="lazy" />
       <div>
         <h2>Dogs moved in, too</h2>
         <p>This Chow Chow walks, barks, naps and rolls over like the cats do. Pick its fur and clothes.</p>
@@ -117,7 +117,7 @@ const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'blac
       <details open><summary>Who made these cats?</summary><p>The cats, their animations and sounds come from <a href={original}>Cat Cursor</a>, © 2026 Bitan, all rights reserved. This is my customization of it for personal use. It is not affiliated with Cat Cursor, and no license is granted to copy, sell or share it. To get the cats, buy the original.</p></details>
       <details open><summary>Windows warns about an unknown publisher</summary><p>The exe is not code-signed, so SmartScreen may ask first. The source is public if you would rather build it yourself.</p></details>
       <details><summary>Does it read what I type?</summary><p>It notices that a key was pressed, for its hotkeys and to keep cats off the line you type. It stores no keys and has no network code.</p></details>
-      <details><summary>Does it run on Linux or a Mac?</summary><p>On Ubuntu 24.04 with GNOME 46, yes, also on Wayland. A small GNOME extension tells the cats where the pointer is. You <a href="/runningcat/install/#ubuntu">build and install it with one script</a>. Other desktops, such as KDE, are not tested. For macOS 11 or later the code is there, but it has only passed the compiler and nobody has started it on a real Mac yet. You can <a href="/runningcat/install/#macos">build it and try</a>.</p></details>
+      <details><summary>Does it run on Linux or a Mac?</summary><p>On Ubuntu 24.04 with GNOME 46, yes, also on Wayland. A small GNOME extension tells the cats where the pointer is. You <a href="/runningpet/install/#ubuntu">build and install it with one script</a>. Other desktops, such as KDE, are not tested. For macOS 11 or later the code is there, but it has only passed the compiler and nobody has started it on a real Mac yet. You can <a href="/runningpet/install/#macos">build it and try</a>.</p></details>
       <details><summary>How do I make the cats go away?</summary><p>Double-click the tray icon or press Ctrl+9. On Ubuntu, press Ctrl+Alt+9, on a Mac Ctrl+Option+9. The same brings them back.</p></details>
     </section>
   </main>
@@ -130,7 +130,7 @@ const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'blac
   </footer>
 
   <script>
-    import '../scripts/runningcat';
+    import '../scripts/runningpet';
     import '../scripts/wardrobe';
   </script>
 </Base>
