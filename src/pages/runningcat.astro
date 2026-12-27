@@ -13,8 +13,8 @@ const coats = [
 ];
 ---
 <Base
-  title="RunningCat Cursor Pet — cats for your Windows desktop"
-  description="Desktop cats for Windows that chase your cursor, nap and play with yarn. Native Rust, one small exe. A personal customization of Cat Cursor. Try them in the browser."
+  title="RunningCat Cursor Pet — cats for Windows and Ubuntu"
+  description="Desktop cats for Windows and Ubuntu that chase your cursor, nap and play with yarn. Native Rust, one small exe. A personal customization of Cat Cursor. Try them in the browser."
   image="/runningcat/og.png"
 >
   <div class="cats" id="cats" aria-hidden="true"></div>
@@ -25,6 +25,7 @@ const coats = [
       <a href="#try">try it</a>
       <a href="#features">features</a>
       <a href="#questions">questions</a>
+      <a href="/runningcat/install/">install</a>
       <a href={repo}>source</a>
     </nav>
   </header>
@@ -33,12 +34,12 @@ const coats = [
     <section class="rc-hero">
       <div class="rc-words">
         <h1>runningcat</h1>
-        <p class="tagline">Cats that live on your Windows desktop. They chase the cursor, nap when you stop, and get out of the way when you type.</p>
+        <p class="tagline">Cats that live on your Windows or Ubuntu desktop. They chase the cursor, nap when you stop, and play with yarn.</p>
         <p class="cta">
           <a class="btn" href={`${repo}/releases/latest`}>[ download for Windows ]</a>
-          <a class="btn alt" href={repo}>[ source on GitHub ]</a>
+          <a class="btn alt" href="/runningcat/install/#ubuntu">[ install on Ubuntu ]</a>
         </p>
-        <p class="hint">Windows 10 and 11 · a personal customization of <a href={original}>Cat Cursor</a>, no license granted</p>
+        <p class="hint">Windows 10 and 11, Ubuntu 24.04 with GNOME · a personal customization of <a href={original}>Cat Cursor</a>, no license granted</p>
       </div>
       <div class="rc-bar"><img src="/runningcat/cats.webp" width="1800" height="385" alt="Six of the cats side by side: grey shorthair, orange tabby, two-tailed fox cat, a sleeping calico, a tuxedo and a sleeping galaxy cat" /></div>
     </section>
@@ -46,7 +47,7 @@ const coats = [
     <section id="try" class="rc-try">
       <div>
         <h2>That cat is the real one</h2>
-        <p id="state">The engine of the Windows app is written in Rust. Here it runs in your browser as WebAssembly, so move the mouse, tap, or drag the yarn.</p>
+        <p id="state">The engine of the desktop app is written in Rust. Here it runs in your browser as WebAssembly, so move the mouse, tap, or drag the yarn.</p>
       </div>
       <div class="rc-panel" id="panel">
         <fieldset>
@@ -67,13 +68,13 @@ const coats = [
     </section>
 
     <section id="features" class="rc-features">
-      <h2>What the Windows app adds</h2>
+      <h2>What the desktop app adds</h2>
       <dl>
-        <div><dt>Keeps off your work</dt><dd>Cats stay above the taskbar and step aside from the line you are typing, in programs that tell Windows where their caret is.</dd></div>
-        <div><dt>A CPU meter in the tray</dt><dd>The running cat from RunCat speeds up as the processor works harder. Hover it for CPU and memory.</dd></div>
+        <div><dt>Keeps off your work</dt><dd>Cats stay above the taskbar and, on Windows, step aside from the line you are typing, in programs that tell where their caret is.</dd></div>
+        <div><dt>A CPU meter in the tray or top bar</dt><dd>The running cat from RunCat speeds up as the processor works harder. On Windows, hover it for CPU and memory.</dd></div>
         <div><dt>Up to eight cats</dt><dd>Each has its own coat, size and mode. They share the yarn, and all live in one process.</dd></div>
         <div><dt>Made for several monitors</dt><dd>Cats keep their size on every display scale. Pin them to one screen or let them use all.</dd></div>
-        <div><dt>A paw for a pointer</dt><dd>The arrow becomes a cat's paw that taps when you click. It is off with one switch.</dd></div>
+        <div><dt>A paw for a pointer</dt><dd>On Windows, the arrow becomes a cat's paw that taps when you click. It is off with one switch.</dd></div>
         <div><dt>Quiet when idle</dt><dd>A cat is redrawn only when its pose changes. Hidden cats are not drawn at all.</dd></div>
       </dl>
     </section>
@@ -82,7 +83,7 @@ const coats = [
       <p><b>2 MB</b><span>one exe, no installer, no WebView</span></p>
       <p><b>35 MB</b><span>of memory with eight cats</span></p>
       <p><b>≈ 3%</b><span>of the processor with eight cats at the smoothest setting</span></p>
-      <small>Measured on a Ryzen 7 8845H, 16 threads: 43 to 58% of one thread.</small>
+      <small>Measured on Windows with a Ryzen 7 8845H, 16 threads: 43 to 58% of one thread.</small>
     </section>
 
     <section id="questions" class="rc-questions">
@@ -90,8 +91,8 @@ const coats = [
       <details open><summary>Who made these cats?</summary><p>The cats, their animations and sounds come from <a href={original}>Cat Cursor</a>, © 2026 Bitan, all rights reserved. This is my customization of it for personal use. It is not affiliated with Cat Cursor, and no license is granted to copy, sell or share it. To get the cats, buy the original.</p></details>
       <details open><summary>Windows warns about an unknown publisher</summary><p>The exe is not code-signed, so SmartScreen may ask first. The source is public if you would rather build it yourself.</p></details>
       <details><summary>Does it read what I type?</summary><p>It notices that a key was pressed, for its hotkeys and to keep cats off the line you type. It stores no keys and has no network code.</p></details>
-      <details><summary>Is there a Mac or Linux version?</summary><p>Not now. The engine is portable, as this page shows, but the windows, tray and hooks are written for Windows.</p></details>
-      <details><summary>How do I make the cats go away?</summary><p>Double-click the tray icon or press Ctrl+9. The same brings them back.</p></details>
+      <details><summary>Does it run on Linux or a Mac?</summary><p>On Ubuntu 24.04 with GNOME 46, yes, also on Wayland. A small GNOME extension tells the cats where the pointer is. You <a href="/runningcat/install/#ubuntu">build and install it with one script</a>. Other desktops are not tested, and there is no Mac version.</p></details>
+      <details><summary>How do I make the cats go away?</summary><p>Double-click the tray icon or press Ctrl+9. On Ubuntu, press Ctrl+Alt+9. The same brings them back.</p></details>
     </section>
   </main>
 
