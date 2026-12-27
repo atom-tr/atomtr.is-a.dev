@@ -28,6 +28,13 @@
 .rc-panel .swatches button { padding: 0; background: var(--c); }
 .rc-panel .swatches button[aria-pressed='true'] { background: var(--c); outline: 3px solid var(--eye); outline-offset: 2px; }
 
+.rc-dogs { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px clamp(24px, 6vw, 90px); align-items: center; padding-block: clamp(64px, 12vh, 130px) 0; }
+.rc-dogs img { display: block; width: 100%; height: auto; }
+.rc-dogs .rc-panel { max-width: 560px; margin-top: 26px; }
+.rc-dogs .swatches { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rc-note { font-size: .9rem; }
+.rc-dogs .rc-note { margin: 26px 0 0; }
+
 .rc-features { padding-block: clamp(64px, 12vh, 130px); }
 .rc-features dl { margin: 34px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px clamp(24px, 4vw, 60px); }
 .rc-features dt { color: #e6ecf2; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
@@ -44,8 +51,8 @@
 .rc-questions details p { margin: 0 0 20px; }
 .rc-foot { padding-bottom: 60px; }
 
-@media (max-width: 900px) { .rc-try { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 700px) { .nav nav a[href='#try'], .nav nav a[href='#features'] { display: none; } }
+@media (max-width: 900px) { .rc-try, .rc-dogs { grid-template-columns: minmax(0, 1fr); } .rc-dogs img { max-width: 300px; margin-inline: auto; } }
+@media (max-width: 700px) { .nav nav a[href='#try'], .nav nav a[href='#dogs'], .nav nav a[href='#features'] { display: none; } }
 .cats[hidden], .rc-panel[hidden] { display: none; }
 
 /* /runningcat/install */

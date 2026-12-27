@@ -7,8 +7,8 @@ const repo = 'https://github.com/atom-tr/runningcat-cursor-pet';
 const original = 'https://www.catcursor.space/';
 ---
 <Base
-  title="Build and install RunningCat Cursor Pet on Ubuntu and Windows"
-  description="How to build and install RunningCat Cursor Pet: Ubuntu 24.04 with its GNOME extension, and Windows 10 and 11."
+  title="Build and install RunningCat Cursor Pet on Ubuntu, macOS and Windows"
+  description="How to build and install RunningCat Cursor Pet: Ubuntu 24.04 with its GNOME extension, macOS 11 or later, and Windows 10 and 11."
   image="/runningcat/og.png"
 >
   <header class="nav">
@@ -16,6 +16,7 @@ const original = 'https://www.catcursor.space/';
     <nav class="rc-nav" aria-label="Main">
       <a href="/runningcat/">runningcat</a>
       <a href="#ubuntu">ubuntu</a>
+      <a href="#macos">macos</a>
       <a href="#windows">windows</a>
       <a class="wide" href={repo}>source</a>
     </nav>
@@ -66,6 +67,43 @@ tools/install-linux.sh`}</code></pre>
       <p>Run these in the <code>runningcat-cursor-pet</code> folder. Your settings stay in <code>~/.local/share/runningcat-cursor-pet</code>.</p>
       <pre tabindex="0"><code>{`git pull && tools/install-linux.sh     # update
 tools/install-linux.sh --uninstall     # remove`}</code></pre>
+    </section>
+
+    <section id="macos">
+      <h2>macOS 11 or later</h2>
+      <p class="rc-note">Nobody has started this on a real Mac yet. The code passes the checks of the compiler for Apple and Intel processors, so the first build may still need a fix. If something breaks, please <a href={`${repo}/issues`}>open an issue</a>.</p>
+      <ol>
+        <li>
+          <h3>Get the tools</h3>
+          <p>Apple's command line tools, and Rust from <a href="https://rustup.rs">rustup.rs</a>. Let the first installer finish before you go on.</p>
+          <pre tabindex="0"><code>{`xcode-select --install
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"`}</code></pre>
+        </li>
+        <li>
+          <h3>Build and install</h3>
+          <p>The script builds the app, puts it in <code>~/Applications</code>, signs it for this Mac only and starts it.</p>
+          <pre tabindex="0"><code>{`git clone ${repo}.git
+cd runningcat-cursor-pet
+tools/install-macos.sh`}</code></pre>
+        </li>
+        <li>
+          <h3>Find the cat in the menu bar</h3>
+          <p>A click opens the control panel, a right click the menu. The app asks for no permission.</p>
+        </li>
+      </ol>
+
+      <h3>What differs from Windows</h3>
+      <ul>
+        <li>The shortcuts are <kbd>Ctrl+Option+1</kbd> to <kbd>Ctrl+Option+9</kbd>.</li>
+        <li>There is no paw pointer, and cats do not step aside from the line you type.</li>
+        <li>An app copied to another Mac is stopped by Gatekeeper. Build it there instead.</li>
+      </ul>
+
+      <h3>Update or remove</h3>
+      <p>Run these in the <code>runningcat-cursor-pet</code> folder. Your settings stay in <code>~/Library/Application Support/runningcat-cursor-pet</code>.</p>
+      <pre tabindex="0"><code>{`git pull && tools/install-macos.sh     # update
+tools/install-macos.sh --uninstall     # remove`}</code></pre>
     </section>
 
     <section id="windows">
