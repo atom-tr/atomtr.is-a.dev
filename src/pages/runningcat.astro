@@ -11,10 +11,15 @@ const coats = [
   ['shorthair', '#8d9bae'], ['galaxy', '#5b3f9e'], ['black', '#26262c'], ['orange', '#ee8e35'],
   ['white', '#f7f7f5'], ['grey', '#6e7480'], ['cream', '#f3dfc1'], ['tuxedo', '#181a22'],
 ];
+const furs = [
+  ['black', '#2b2426'], ['blue', '#6a7480'], ['red', '#b9592a'], ['cinnamon', '#cf9f78'],
+  ['cream', '#f0dcb6'], ['white', '#f4f1ea'], ['galaxy', '#5a3fa6'],
+];
+const clothes = [['red', 'red hoodie'], ['blue', 'blue hoodie'], ['black', 'black hoodie'], ['anubis', 'Anubis']];
 ---
 <Base
-  title="RunningCat Cursor Pet — cats for Windows and Ubuntu"
-  description="Desktop cats for Windows and Ubuntu that chase your cursor, nap and play with yarn. Native Rust, one small exe. A personal customization of Cat Cursor. Try them in the browser."
+  title="RunningCat Cursor Pet — cats and dogs for Windows, Ubuntu and macOS"
+  description="Desktop cats and dogs for Windows, Ubuntu and macOS that chase your cursor, nap and play with yarn. Native Rust, one small exe. A personal customization of Cat Cursor. Try them in the browser."
   image="/runningcat/og.png"
 >
   <div class="cats" id="cats" aria-hidden="true"></div>
@@ -23,6 +28,7 @@ const coats = [
     <a class="brand" href="/" aria-label="atomtr home"><span class="wordmark" set:html={wordmark} /></a>
     <nav aria-label="Main">
       <a href="#try">try it</a>
+      <a href="#dogs">dogs</a>
       <a href="#features">features</a>
       <a href="#questions">questions</a>
       <a href="/runningcat/install/">install</a>
@@ -34,12 +40,13 @@ const coats = [
     <section class="rc-hero">
       <div class="rc-words">
         <h1>runningcat</h1>
-        <p class="tagline">Cats that live on your Windows or Ubuntu desktop. They chase the cursor, nap when you stop, and play with yarn.</p>
+        <p class="tagline">Cats that live on your Windows, Ubuntu or Mac desktop. They chase the cursor, nap when you stop, and play with yarn.</p>
         <p class="cta">
           <a class="btn" href={`${repo}/releases/latest`}>[ download for Windows ]</a>
           <a class="btn alt" href="/runningcat/install/#ubuntu">[ install on Ubuntu ]</a>
+          <a class="btn alt" href="/runningcat/install/#macos">[ build on macOS ]</a>
         </p>
-        <p class="hint">Windows 10 and 11, Ubuntu 24.04 with GNOME · a personal customization of <a href={original}>Cat Cursor</a>, no license granted</p>
+        <p class="hint">Windows 10 and 11, Ubuntu 24.04 with GNOME, macOS 11 or later from source · a personal customization of <a href={original}>Cat Cursor</a>, no license granted</p>
       </div>
       <div class="rc-bar"><img src="/runningcat/cats.webp" width="1800" height="385" alt="Six of the cats side by side: grey shorthair, orange tabby, two-tailed fox cat, a sleeping calico, a tuxedo and a sleeping galaxy cat" /></div>
     </section>
@@ -67,6 +74,25 @@ const coats = [
       </div>
     </section>
 
+    <section id="dogs" class="rc-dogs">
+      <img id="chow" src="/runningcat/chow/black-red.webp" width="560" height="657" alt="Chow Chow with black fur in a red hoodie" loading="lazy" />
+      <div>
+        <h2>Dogs moved in, too</h2>
+        <p>This Chow Chow walks, barks, naps and rolls over like the cats do. Pick its fur and clothes.</p>
+        <div class="rc-panel" id="wardrobe">
+          <fieldset>
+            <legend>Fur</legend>
+            <div class="row swatches">{furs.map(([name, colour], i) => <button type="button" data-fur={name} aria-label={name} title={name} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${colour}`}></button>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Clothes</legend>
+            <div class="row">{clothes.map(([id, name], i) => <button type="button" data-clothes={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+          </fieldset>
+        </div>
+        <p class="rc-note">The Chow is my own model and is not part of the app. The app comes with a Shiba, made from <a href="https://sketchfab.com/3d-models/shiba-faef9fe5ace445e7b2989d1c1ece361c">"Shiba"</a> by zixisun02 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), and can load <a href={`${repo}/blob/main/docs/models.md`}>models of your own</a>. Dogs are in the source now. The 0.1.1 download still has cats only.</p>
+      </div>
+    </section>
+
     <section id="features" class="rc-features">
       <h2>What the desktop app adds</h2>
       <dl>
@@ -91,8 +117,8 @@ const coats = [
       <details open><summary>Who made these cats?</summary><p>The cats, their animations and sounds come from <a href={original}>Cat Cursor</a>, © 2026 Bitan, all rights reserved. This is my customization of it for personal use. It is not affiliated with Cat Cursor, and no license is granted to copy, sell or share it. To get the cats, buy the original.</p></details>
       <details open><summary>Windows warns about an unknown publisher</summary><p>The exe is not code-signed, so SmartScreen may ask first. The source is public if you would rather build it yourself.</p></details>
       <details><summary>Does it read what I type?</summary><p>It notices that a key was pressed, for its hotkeys and to keep cats off the line you type. It stores no keys and has no network code.</p></details>
-      <details><summary>Does it run on Linux or a Mac?</summary><p>On Ubuntu 24.04 with GNOME 46, yes, also on Wayland. A small GNOME extension tells the cats where the pointer is. You <a href="/runningcat/install/#ubuntu">build and install it with one script</a>. Other desktops are not tested, and there is no Mac version.</p></details>
-      <details><summary>How do I make the cats go away?</summary><p>Double-click the tray icon or press Ctrl+9. On Ubuntu, press Ctrl+Alt+9. The same brings them back.</p></details>
+      <details><summary>Does it run on Linux or a Mac?</summary><p>On Ubuntu 24.04 with GNOME 46, yes, also on Wayland. A small GNOME extension tells the cats where the pointer is. You <a href="/runningcat/install/#ubuntu">build and install it with one script</a>. Other desktops, such as KDE, are not tested. For macOS 11 or later the code is there, but it has only passed the compiler and nobody has started it on a real Mac yet. You can <a href="/runningcat/install/#macos">build it and try</a>.</p></details>
+      <details><summary>How do I make the cats go away?</summary><p>Double-click the tray icon or press Ctrl+9. On Ubuntu, press Ctrl+Alt+9, on a Mac Ctrl+Option+9. The same brings them back.</p></details>
     </section>
   </main>
 
@@ -105,5 +131,6 @@ const coats = [
 
   <script>
     import '../scripts/runningcat';
+    import '../scripts/wardrobe';
   </script>
 </Base>
