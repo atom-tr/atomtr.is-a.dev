@@ -110,7 +110,7 @@ tools/install-macos.sh --uninstall     # remove`}</code></pre>
       <h2>Windows 10 and 11</h2>
       <h3>Use the ready-made exe</h3>
       <p>Put <a href={`${repo}/releases/latest`}>the exe from the latest release</a> in a folder of its own, because it keeps its settings in <code>data</code> next to it. The exe is not code-signed, so SmartScreen may ask first. To check the file, compare this with the <code>.sha256</code> file of the release:</p>
-      <pre tabindex="0"><code>Get-FileHash *.exe</code></pre>
+      <pre tabindex="0"><code>Get-FileHash runningpet-cursor.exe</code></pre>
 
       <h3>Or build it yourself</h3>
       <p>You need Git, Rust from <a href="https://rustup.rs">rustup.rs</a>, and the "Desktop development with C++" workload of the Visual Studio Build Tools, which the Rust installer offers to set up.</p>
